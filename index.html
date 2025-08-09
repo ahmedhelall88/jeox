@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> JEOX | Fashion Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        .hero-section {
+            height: 100vh;
+            perspective: 1000px;
+        }
+        
+        .card {
+            transform-style: preserve-3d;
+            transition: all 0.8s ease;
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .item-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element-2 {
+            animation: float 4s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        .floating-element-3 {
+            animation: float 5s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .snowflake {
+            position: absolute;
+            color: white;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+        
+        h1, h2, h3, .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(173, 216, 230, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <!-- Snowflakes Animation -->
+    <div id="snowflakes"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-gray-900 bg-opacity-80 backdrop-filter backdrop-blur-sm py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-2xl font-bold playfair glow-text">
+                                JOEX HOME
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-blue-200 transition">HOME</a>
+                <a href="#collection" class="hover:text-blue-200 transition">COLLECTION</a>
+                <a href="#lookbook" class="hover:text-blue-200 transition">LOOKBOOK</a>
+                <a href="#about" class="hover:text-blue-200 transition">ABOUT</a>
+                <a href="#contact" class="hover:text-blue-200 transition">CONTACT</a>
+            </div>
+            <div class="md:hidden">
+                <button class="text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-section flex items-center justify-center relative">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 floating-element">
+                <h1 class="text-5xl md:text-7xl font-bold playfair mb-6 glow-text">WINTER <span class="text-blue-200">2026</span></h1>
+                <h2 class="text-3xl md:text-4xl playfair mb-6"> JEOX COLLECTION</h2>
+                <p class="text-lg mb-8 leading-relaxed max-w-lg">
+                    Experience the luxurious warmth of our exclusive winter collection, crafted with premium materials and avant-garde designs in stunning 3D presentation.
+                </p>
+                <div class="flex space-x-4">
+                    <button class="bg-blue-200 text-gray-900 px-6 py-3 rounded-full font-bold hover:bg-blue-100 transition transform hover:scale-105">
+                        SHOP NOW
+                    </button>
+                    <button class="border-2 border-blue-200 text-blue-200 px-6 py-3 rounded-full font-bold hover:bg-blue-900 hover:bg-opacity-30 transition transform hover:scale-105">
+                        LOOKBOOK
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative">
+                <div class="card w-80 h-96 mx-auto">
+                    <div class="card-front rounded-xl overflow-hidden shadow-xl">
+                        <img src="green.jpg" alt="Model wearing a luxurious wool coat with fur trim walking through snowy mountains at sunset, with golden light reflecting off the fabric" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="card-back rounded-xl bg-gradient-to-br from-blue-900 to-indigo-900 shadow-xl">
+                        <h3 class="text-2xl font-bold playfair mb-4">PREMIER WOOL COAT</h3>
+                        <p class="mb-4">Handcrafted with 100% merino wool and lined with silk for ultimate warmth and comfort.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold">$399</span>
+                            <button class="bg-blue-200 text-gray-900 px-4 py-2 rounded-full text-sm font-bold hover:bg-blue-100 transition">
+                                ADD TO BAG
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Collection Section -->
+    <section id="collection" class="py-20 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold playfair mb-4 glow-text">THE COLLECTION</h2>
+                <div class="w-32 h-1 bg-blue-200 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Item 1 -->
+                <div class="item-card bg-gray-800 bg-opacity-50 rounded-xl overflow-hidden floating-element">
+                    <div class="relative">
+                        <img src="yell.jpg" alt="Cream cashmere turtleneck sweater with intricate knit pattern, modeled in a winter forest setting with snow-covered trees" class="w-full h-96 object-cover" />
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="bg-blue-200 text-gray-900 px-6 py-3 rounded-full font-bold hover:bg-blue-100 transition transform hover:scale-105">
+                                QUICK VIEW
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold playfair mb-2">CASHMERE KNIT</h3>
+                        <p class="text-gray-300 mb-4">Ultra-soft turtleneck with heritage pattern</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold">$249</span>
+                            <button class="text-blue-200 hover:text-blue-100 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="item-card bg-gray-800 bg-opacity-50 rounded-xl overflow-hidden floating-element-2">
+                    <div class="relative">
+                        <img src="fd.jpg" alt="Black leather gloves with silver hardware and fur lining, photographed on a snowy city sidewalk with streetlights glowing" class="w-full h-96 object-cover" />
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="bg-blue-200 text-gray-900 px-6 py-3 rounded-full font-bold hover:bg-blue-100 transition transform hover:scale-105">
+                                QUICK VIEW
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold playfair mb-2">LUXE LEATHER GLOVES</h3>
+                        <p class="text-gray-300 mb-4">Italian leather with arctic fox fur lining</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold">$179</span>
+                            <button class="text-blue-200 hover:text-blue-100 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="item-card bg-gray-800 bg-opacity-50 rounded-xl overflow-hidden floating-element-3">
+                    <div class="relative">
+                        <img src="the.jpg" alt="White puffer jacket with silver metallic finish and oversized hood, modeled on a snow-covered bridge with frozen river in background" class="w-full h-96 object-cover" />
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                            <button class="bg-blue-200 text-gray-900 px-6 py-3 rounded-full font-bold hover:bg-blue-100 transition transform hover:scale-105">
+                                QUICK VIEW
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold playfair mb-2">THERMAL JACKET</h3>
+                        <p class="text-gray-300 mb-4">Waterproof outer shell with goose down fill</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold">$459</span>
+                            <button class="text-blue-200 hover:text-blue-100 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Lookbook Section -->
+    <section id="lookbook" class="py-20 bg-gray-900 bg-opacity-70">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold playfair mb-4 glow-text">LOOKBOOK</h2>
+                <div class="w-32 h-1 bg-blue-200 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="relative group overflow-hidden rounded-xl h-96">
+                    <img src="bv.jpg" alt="Complete winter outfit featuring coat, sweater and scarf in neutral tones, styled in a modern loft with floor-to-ceiling windows showing falling snow" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70 flex items-end p-6">
+                        <div class="translate-y-10 group-hover:translate-y-0 transition duration-300">
+                            <h3 class="text-2xl font-bold playfair mb-2">SWEETSHIRT</h3>
+                            <p class="opacity-0 group-hover:opacity-100 transition duration-500">Neutral tones meet modern silhouettes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl h-96">
+                    <img src="jeans.jpg" alt="Dramatic all-black winter ensemble with leather details and structured shapes, photographed against an icy backdrop with dramatic lighting" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70 flex items-end p-6">
+                        <div class="translate-y-10 group-hover:translate-y-0 transition duration-300">
+                            <h3 class="text-2xl font-bold playfair mb-2">Modern Jeans</h3>
+                            <p class="opacity-0 group-hover:opacity-100 transition duration-500">Bold statement pieces for evening elegance</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl h-96">
+                    <img src="ICE.jpg" alt="Winter sports inspired outfit in technical fabrics with bright accents, modeled on a ski slope with snowy mountains in distance" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70 flex items-end p-6">
+                        <div class="translate-y-10 group-hover:translate-y-0 transition duration-300">
+                            <h3 class="text-2xl font-bold playfair mb-2">ICECAP</h3>
+                            <p class="opacity-0 group-hover:opacity-100 transition duration-500">Performance meets style on the slopes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 pr-0 md:pr-10">
+                    <img src="Habi.jpg" alt="Designer working in studio with fabric swatches and winter coat patterns pinned to mood board, large windows showing snowy cityscape" class="w-full rounded-xl shadow-xl" />
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold playfair mb-6 glow-text">OUR STORY</h2>
+                    <p class="mb-6 leading-relaxed">
+                        Founded in the AlEX in 1995, JEOX began as a small atelier crafting custom winter wear for ski instructors and mountain guides. Today, we combine that heritage of technical expertise with contemporary urban style.
+                    </p>
+                    <p class="mb-6 leading-relaxed">
+                        Our 3D collection represents a fusion of cutting-edge technology and traditional craftsmanship. Each piece is designed with virtual fitting rooms in mind, ensuring perfect drape and movement in real and digital worlds.
+                    </p>
+                    <button class="border-2 border-blue-200 text-blue-200 px-6 py-3 rounded-full font-bold hover:bg-blue-900 hover:bg-opacity-30 transition">
+                        READ MORE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900 bg-opacity-70">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold playfair mb-4 glow-text">STAY IN TOUCH</h2>
+                <div class="w-32 h-1 bg-blue-200 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <form>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-gray-300 mb-2">NAME</label>
+                            <input type="text" class="w-full bg-gray-800 bg-opacity-50 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-transparent transition" />
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 mb-2">EMAIL</label>
+                            <input type="email" class="w-full bg-gray-800 bg-opacity-50 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-transparent transition" />
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-300 mb-2">MESSAGE</label>
+                        <textarea class="w-full bg-gray-800 bg-opacity-50 border border-gray-700 rounded-lg px-4 py-3 h-32 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-transparent transition"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-200 text-gray-900 px-6 py-4 rounded-lg font-bold hover:bg-blue-100 transition transform hover:scale-[1.02]">
+                        SEND MESSAGE
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-2xl font-bold playfair glow-text mb-6 md:mb-0">
+                    WINTER ELEGANCE
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-blue-200 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-blue-200 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07
